@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Miembros from '../components/Miembros.astro';
+import Instrumentos from '../components/Instrumentos.astro';
+import Canciones from '../components/Canciones.astro';
+import Eventos from '../components/Eventos.astro';
+
+const title = 'Parche Banda | Rock en Vivo Medellín - Música para Eventos Privados';
+const description = 'Parche Banda es la mejor banda de rock en vivo de Medellín, Colombia. Música en vivo para eventos privados, fiestas, matrimonios y corporativos. +50 canciones de rock en español e internacional. ¡Cotiza tu evento!';
+---
+
+<Layout title={title} description={description}>
+  <Hero />
+  <Trayectoria />
+  <Miembros />
+  <Instrumentos />
+  <Canciones />
+  <Eventos />
+</Layout>
+

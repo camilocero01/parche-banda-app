@@ -1,0 +1,273 @@
+---
+const navLinks = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#trayectoria', label: 'Trayectoria' },
+  { href: '#miembros', label: 'La Banda' },
+  { href: '#instrumentos', label: 'Instrumentos' },
+  { href: '#canciones', label: 'Canciones' },
+  { href: '#eventos', label: 'Eventos' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header class="header" id="header">
+  <nav class="container nav">
+    <a href="/" class="logo" aria-label="Parche Banda - Inicio">
+      <span class="logo-text">PARCHE<span class="logo-accent">BANDA</span></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+
+    <div class="nav-center">
+      <ul class="nav-links" role="list">
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="nav-cta">
+      <a
+        href="https://wa.me/573243694556?text=Hola%20Parche%20Banda%2C%20quiero%20información%20sobre%20sus%20eventos"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-nav"
+      >
+        ¡Contratanos!
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('header');
+  const toggle = document.querySelector('.menu-toggle');
+  const navCenter = document.querySelector('.nav-center');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  });
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = navCenter?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.classList.toggle('active');
+  });
+
+  navCenter?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navCenter.classList.remove('open');
+      toggle?.classList.remove('active');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1.25rem 0;
+    transition: var(--transition-base);
+  }
+
+  .header.scrolled {
+    padding: 0.75rem 0;
+  }
+
+  .header.scrolled .nav {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    padding: 0.5rem 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition-base);
+  }
+
+  .logo {
+    text-decoration: none;
+    z-index: 1001;
+  }
+
+  .logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-white);
+    letter-spacing: -0.02em;
+  }
+
+  .logo-accent {
+    color: var(--color-magenta);
+  }
+
+  .nav-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0.25rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+  }
+
+  .nav-links a {
+    color: var(--color-gray-300);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    transition: var(--transition-base);
+  }
+
+  .nav-links a:hover {
+    color: var(--color-white);
+    background: var(--glass-bg-hover);
+  }
+
+  .nav-cta {
+    z-index: 1001;
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-magenta);
+    color: var(--color-white);
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .btn-nav:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    z-index: 1001;
+  }
+
+  .hamburger,
+  .hamburger::before,
+  .hamburger::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--color-white);
+    transition: var(--transition-base);
+    border-radius: 2px;
+  }
+
+  .hamburger {
+    position: relative;
+  }
+
+  .hamburger::before,
+  .hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .hamburger::before { top: -6px; }
+  .hamburger::after { top: 6px; }
+
+  .menu-toggle.active .hamburger {
+    background: transparent;
+  }
+
+  .menu-toggle.active .hamburger::before {
+    top: 0;
+    transform: rotate(45deg);
+    background: var(--color-magenta);
+  }
+
+  .menu-toggle.active .hamburger::after {
+    top: 0;
+    transform: rotate(-45deg);
+    background: var(--color-magenta);
+  }
+
+  @media (max-width: 1024px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav-center {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(5, 5, 7, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(100%);
+      transition: var(--transition-base);
+    }
+
+    .nav-center.open {
+      transform: translateX(0);
+    }
+
+    .nav-links {
+      flex-direction: column;
+      background: none;
+      border: none;
+      backdrop-filter: none;
+      gap: 0.5rem;
+    }
+
+    .nav-links a {
+      font-size: 1.5rem;
+      padding: 1rem 2rem;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+  }
+</style>

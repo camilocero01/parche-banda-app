@@ -1,0 +1,285 @@
+---
+const categorias = [
+  {
+    nombre: 'Rock en Español',
+    icon: '🇪🇸',
+    canciones: [
+      'De Música Ligera - Soda Stereo',
+      'Persiana Americana - Soda Stereo',
+      'En la Ciudad de la Furia - Soda Stereo',
+      'Lamento Boliviano - Enanitos Verdes',
+      'Aún Existes Tú - Enanitos Verdes',
+      'La Flaca - Jarabe de Palo',
+      'Labios Compartidos - Maná',
+      'Rayando el Sol - Maná',
+      'Oye Mi Amor - Maná',
+      'Te Para Tres - Soda Stereo',
+      'Animal - Soda Stereo',
+      'Cuando Pase el Temblor - Soda Stereo',
+      'Trátame Suavemente - Soda Stereo',
+      'Puente - Gustavo Cerati',
+      'Crimen - Gustavo Cerati',
+    ],
+  },
+  {
+    nombre: 'Rock Clásico Internacional',
+    icon: '🌎',
+    canciones: [
+      'Livin\' on a Prayer - Bon Jovi',
+      'Sweet Child O\' Mine - Guns N\' Roses',
+      'Don\'t Stop Believin\' - Journey',
+      'Another One Bites the Dust - Queen',
+      'We Will Rock You - Queen',
+      'Bohemian Rhapsody - Queen',
+      'Back in Black - AC/DC',
+      'Highway to Hell - AC/DC',
+      'Smoke on the Water - Deep Purple',
+      'Hotel California - Eagles',
+      'Satisfaction - Rolling Stones',
+      'Come Together - The Beatles',
+    ],
+  },
+  {
+    nombre: 'Rock Alternativo & Pop Rock',
+    icon: '⚡',
+    canciones: [
+      'Smells Like Teen Spirit - Nirvana',
+      'Under the Bridge - Red Hot Chili Peppers',
+      'Californication - Red Hot Chili Peppers',
+      'Mr. Brightside - The Killers',
+      'Last Nite - The Strokes',
+      'Seven Nation Army - The White Stripes',
+      'Creep - Radiohead',
+      'Zombie - The Cranberries',
+      'With or Without You - U2',
+      'Wonderwall - Oasis',
+    ],
+  },
+  {
+    nombre: 'Rock Colombiano & Latino',
+    icon: '🇨🇴',
+    canciones: [
+      'A Dios le Pido - Juanes',
+      'La Camisa Negra - Juanes',
+      'Es Por Ti - Juanes',
+      'Flaca - Andrés Calamaro',
+      'Mil Horas - Los Abuelos de la Nada',
+      'La Plata - Juanes',
+      'Fíjate Bien - Juanes',
+      'Sin Miedo - Rosana',
+    ],
+  },
+];
+
+const totalCanciones = categorias.reduce((acc, cat) => acc + cat.canciones.length, 0);
+---
+
+<section class="section canciones" id="canciones">
+  <div class="container">
+    <h2 class="section-title">Nuestro <span class="accent">Repertorio</span></h2>
+    <p class="section-subtitle">
+      Más de {totalCanciones} canciones disponibles para que tu evento tenga la banda sonora perfecta. 
+      ¡Y seguimos ampliando nuestro setlist!
+    </p>
+
+    <div class="categorias-grid">
+      {categorias.map((categoria, catIndex) => (
+        <div class="categoria-card" style={`animation-delay: ${catIndex * 0.15}s`}>
+          <div class="categoria-header">
+            <span class="categoria-icon">{categoria.icon}</span>
+            <h3>{categoria.nombre}</h3>
+            <span class="categoria-count">{categoria.canciones.length} canciones</span>
+          </div>
+          <ul class="canciones-list">
+            {categoria.canciones.map((cancion) => (
+              <li>
+                <span class="nota">♪</span>
+                {cancion}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="canciones-cta">
+      <p>¿No encuentras tu canción favorita? <strong class="accent">¡Pregúntanos!</strong> Podemos aprender canciones especiales para tu evento.</p>
+      <a
+        href="https://wa.me/573243694556?text=Hola%20Parche%20Banda%2C%20quiero%20saber%20si%20pueden%20tocar%20una%20canción%20especial"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Solicitar Canción
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .canciones {
+    background: var(--color-black);
+    position: relative;
+  }
+
+  .canciones::before {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    background: var(--color-magenta);
+    filter: blur(180px);
+    opacity: 0.06;
+    border-radius: 50%;
+  }
+
+  .categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .categoria-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition-base);
+  }
+
+  .categoria-card:hover {
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glow-sm);
+    transform: translateY(-3px);
+  }
+
+  .categoria-header {
+    background: linear-gradient(135deg, rgba(255, 0, 128, 0.12), rgba(255, 0, 128, 0.03));
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--glass-border);
+    position: relative;
+  }
+
+  .categoria-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--gradient-magenta);
+    border-radius: 2px;
+  }
+
+  .categoria-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .categoria-header h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--color-white);
+  }
+
+  .categoria-count {
+    font-size: 0.8rem;
+    color: var(--color-magenta);
+    font-weight: 600;
+  }
+
+  .canciones-list {
+    list-style: none;
+    padding: 1rem 1.5rem;
+    max-height: 350px;
+    overflow-y: auto;
+  }
+
+  .canciones-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .canciones-list::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .canciones-list::-webkit-scrollbar-thumb {
+    background: var(--color-magenta);
+    border-radius: 4px;
+  }
+
+  .canciones-list li {
+    padding: 0.55rem 0;
+    font-size: 0.88rem;
+    color: var(--color-gray-300);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    transition: var(--transition-base);
+  }
+
+  .canciones-list li:hover {
+    color: var(--color-white);
+    padding-left: 0.5rem;
+  }
+
+  .canciones-list li:last-child {
+    border-bottom: none;
+  }
+
+  .nota {
+    color: var(--color-magenta);
+    flex-shrink: 0;
+    font-size: 0.9rem;
+  }
+
+  .canciones-cta {
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .canciones-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-magenta);
+  }
+
+  .canciones-cta p {
+    color: var(--color-gray-300);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .categorias-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .canciones-list {
+      max-height: 280px;
+    }
+  }
+</style>

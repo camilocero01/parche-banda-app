@@ -1,0 +1,220 @@
+---
+const miembros = [
+  {
+    nombre: 'Vocalista Principal',
+    rol: 'Voz Líder',
+    instrumento: '🎤 Voz',
+    imagen: '/images/vocalista.svg',
+    bio: 'La voz que le da identidad a Parche Banda. Con un rango vocal versátil que va desde los tonos más potentes del rock hasta las melodías más suaves, es el encargado de conectar con el público y hacer que cada canción cobre vida en el escenario. Su energía y carisma sobre las tablas son contagiosos.',
+    especialidad: 'Rock en español, Rock clásico, Baladas de rock',
+  },
+  {
+    nombre: 'Guitarrista Líder',
+    rol: 'Guitarra Eléctrica',
+    instrumento: '🎸 Guitarra Líder',
+    imagen: '/images/guitarrista.svg',
+    bio: 'El alma del sonido de Parche Banda. Con años de experiencia y un dominio técnico excepcional, sus solos son el sello distintivo de cada presentación. Apasionado por los riffs poderosos y las melodías que hacen vibrar a cualquier audiencia, aporta el toque eléctrico que define el sonido de la banda.',
+    especialidad: 'Solos, Riffs, Rock clásico e independiente',
+  },
+  {
+    nombre: 'Bajista',
+    rol: 'Bajo Eléctrico',
+    instrumento: '🎸 Bajo',
+    imagen: '/images/bajista.svg',
+    bio: 'El pilar rítmico de Parche Banda. Su groove profundo y contundente es la columna vertebral de cada canción. Con una técnica depurada y un oído privilegiado para las líneas de bajo, mantiene la base sólida que permite que el resto de la banda brille. Su presencia en el escenario es impecable.',
+    especialidad: 'Groove, Líneas melódicas, Funk-rock',
+  },
+  {
+    nombre: 'Baterista',
+    rol: 'Batería',
+    instrumento: '🥁 Batería',
+    imagen: '/images/baterista.svg',
+    bio: 'El motor de Parche Banda. Con una precisión y potencia que definen el pulso de cada show, es quien marca el ritmo que hace que el público no pare de moverse. Su estilo combina la fuerza del rock con la versatilidad necesaria para adaptarse a cualquier género.',
+    especialidad: 'Rock, Fills creativos, Ritmos latinos',
+  },
+  {
+    nombre: 'Tecladista',
+    rol: 'Teclados y Sintetizador',
+    instrumento: '🎹 Teclados',
+    imagen: '/images/tecladista.svg',
+    bio: 'La versatilidad hecha músico. Con sus teclados y sintetizadores, agrega capas de sonido que enriquecen cada interpretación. Desde pianos clásicos hasta sintetizadores modernos, su aporte le da a Parche Banda esa profundidad sonora que los distingue de otras bandas de rock en vivo.',
+    especialidad: 'Piano, Sintetizadores, Arreglos musicales',
+  },
+];
+---
+
+<section class="section miembros" id="miembros">
+  <div class="container">
+    <h2 class="section-title">La <span class="accent">Banda</span></h2>
+    <p class="section-subtitle">
+      Cinco músicos apasionados que juntos crean la mejor experiencia de rock en vivo de Medellín.
+    </p>
+
+    <div class="miembros-grid">
+      {miembros.map((miembro, index) => (
+        <article class="miembro-card" style={`animation-delay: ${index * 0.15}s`}>
+          <div class="miembro-image-wrapper">
+            <img
+              src={miembro.imagen}
+              alt={`${miembro.nombre} - ${miembro.rol} de Parche Banda, banda de rock en Medellín`}
+              class="miembro-image"
+              width="400"
+              height="500"
+              loading="lazy"
+            />
+            <div class="miembro-image-overlay">
+              <span class="miembro-icon-badge">{miembro.instrumento.split(' ')[0]}</span>
+            </div>
+          </div>
+          <div class="miembro-info">
+            <h3 class="miembro-nombre">{miembro.nombre}</h3>
+            <span class="miembro-rol">{miembro.rol}</span>
+            <p class="miembro-bio">{miembro.bio}</p>
+            <div class="miembro-especialidad">
+              <strong>Especialidad:</strong> {miembro.especialidad}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .miembros {
+    background: var(--color-black);
+    position: relative;
+  }
+
+  .miembros::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: var(--color-magenta);
+    filter: blur(200px);
+    opacity: 0.06;
+    border-radius: 50%;
+  }
+
+  .miembros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .miembro-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: var(--transition-base);
+    position: relative;
+  }
+
+  .miembro-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .miembro-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+  }
+
+  .miembro-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-slow);
+  }
+
+  .miembro-card:hover .miembro-image {
+    transform: scale(1.08);
+  }
+
+  .miembro-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 40%,
+      rgba(5, 5, 7, 0.6) 70%,
+      rgba(5, 5, 7, 0.95) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1rem;
+  }
+
+  .miembro-icon-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gradient-magenta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow-glow-sm);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .miembro-info {
+    padding: 1.5rem 1.75rem 2rem;
+  }
+
+  .miembro-nombre {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .miembro-rol {
+    display: inline-block;
+    color: var(--color-magenta);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+  }
+
+  .miembro-bio {
+    color: var(--color-gray-300);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .miembro-especialidad {
+    font-size: 0.85rem;
+    color: var(--color-gray-400);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .miembro-especialidad strong {
+    color: var(--color-magenta);
+    font-weight: 600;
+  }
+
+  @media (max-width: 700px) {
+    .miembros-grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+    }
+  }
+</style>

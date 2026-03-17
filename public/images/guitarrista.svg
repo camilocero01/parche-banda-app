@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#1a1a1a"/>
+  <rect width="400" height="500" fill="url(#g2)" opacity="0.5"/>
+  <defs>
+    <linearGradient id="g2" x1="400" y1="0" x2="0" y2="500">
+      <stop offset="0%" stop-color="#e91e8c" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <!-- Silhouette body -->
+  <ellipse cx="200" cy="460" rx="120" ry="60" fill="#111"/>
+  <!-- Neck -->
+  <rect x="175" y="280" width="50" height="50" rx="10" fill="#2a2a2a"/>
+  <!-- Head -->
+  <circle cx="200" cy="240" r="80" fill="#2a2a2a"/>
+  <!-- Hair long -->
+  <path d="M120 240 Q115 140 200 130 Q285 140 280 240 Q280 300 290 340 L270 340 Q275 300 270 260 Q260 170 200 160 Q140 170 130 260 Q125 300 130 340 L110 340 Q120 300 120 240Z" fill="#333"/>
+  <!-- Guitar body -->
+  <ellipse cx="140" cy="390" rx="55" ry="40" fill="#2a2a2a" stroke="#e91e8c" stroke-width="2"/>
+  <ellipse cx="140" cy="370" rx="40" ry="28" fill="#1a1a1a"/>
+  <circle cx="140" cy="390" r="8" fill="#111" stroke="#e91e8c" stroke-width="1"/>
+  <!-- Guitar neck -->
+  <rect x="90" y="200" width="12" height="200" rx="4" fill="#2a2a2a" transform="rotate(-25 96 300)"/>
+  <!-- Frets -->
+  <line x1="60" y1="230" x2="72" y2="226" stroke="#e91e8c" stroke-width="1" opacity="0.5"/>
+  <line x1="68" y1="255" x2="80" y2="251" stroke="#e91e8c" stroke-width="1" opacity="0.5"/>
+  <line x1="76" y1="280" x2="88" y2="276" stroke="#e91e8c" stroke-width="1" opacity="0.5"/>
+  <!-- Lightning bolt -->
+  <path d="M320 80 L300 130 L320 125 L295 180" fill="none" stroke="#e91e8c" stroke-width="3" opacity="0.5"/>
+</svg>

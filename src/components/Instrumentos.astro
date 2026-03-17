@@ -1,0 +1,177 @@
+---
+const instrumentos = [
+  {
+    nombre: 'Guitarra Eléctrica',
+    icon: '🎸',
+    descripcion: 'Guitarras eléctricas de alta gama con amplificadores profesionales que garantizan un sonido potente y cristalino en cada presentación.',
+    detalles: ['Amplificación profesional', 'Pedales de efectos', 'Sonido limpio y distorsionado'],
+  },
+  {
+    nombre: 'Bajo Eléctrico',
+    icon: '🎸',
+    descripcion: 'Bajo eléctrico con amplificación dedicada que provee las frecuencias graves profundas que son la base de nuestro sonido rock.',
+    detalles: ['Amplificador de bajo', 'Sonido profundo y definido', 'Líneas melódicas versátiles'],
+  },
+  {
+    nombre: 'Batería',
+    icon: '🥁',
+    descripcion: 'Kit de batería completo con platos profesionales y herrajes de alta calidad. El corazón rítmico de Parche Banda.',
+    detalles: ['Kit completo profesional', 'Platos de alta gama', 'Microfonía dedicada'],
+  },
+  {
+    nombre: 'Teclados y Sintetizador',
+    icon: '🎹',
+    descripcion: 'Teclados y sintetizadores que aportan capas sonoras ricas, desde pianos acústicos hasta pads electrónicos.',
+    detalles: ['Piano digital', 'Sintetizador análogo', 'Pads y efectos'],
+  },
+  {
+    nombre: 'Voces y Micrófonos',
+    icon: '🎤',
+    descripcion: 'Sistema de microfonía profesional con monitores de piso para vocales claros y potentes en cualquier escenario.',
+    detalles: ['Micrófonos profesionales', 'Monitores de piso', 'Sistema de in-ear'],
+  },
+  {
+    nombre: 'Equipo de Sonido',
+    icon: '🔊',
+    descripcion: 'Sistema de sonido PA profesional con consola de mezcla, parlantes y procesamiento para cubrir eventos de todos los tamaños.',
+    detalles: ['Consola de mezcla digital', 'Parlantes PA profesionales', 'Procesamiento de audio'],
+  },
+];
+---
+
+<section class="section instrumentos" id="instrumentos">
+  <div class="container">
+    <h2 class="section-title">Nuestros <span class="accent">Instrumentos</span></h2>
+    <p class="section-subtitle">
+      Contamos con equipo de primera línea para garantizar el mejor sonido en cada evento y presentación en vivo.
+    </p>
+
+    <div class="instrumentos-grid">
+      {instrumentos.map((instrumento, index) => (
+        <div class="instrumento-card" style={`animation-delay: ${index * 0.1}s`}>
+          <div class="instrumento-icon">{instrumento.icon}</div>
+          <h3>{instrumento.nombre}</h3>
+          <p>{instrumento.descripcion}</p>
+          <ul class="instrumento-detalles">
+            {instrumento.detalles.map((detalle) => (
+              <li>
+                <span class="check">✓</span> {detalle}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .instrumentos {
+    background: var(--color-black);
+    position: relative;
+  }
+
+  .instrumentos::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    right: 0;
+    width: 400px;
+    height: 400px;
+    background: var(--color-magenta);
+    filter: blur(200px);
+    opacity: 0.05;
+    border-radius: 50%;
+  }
+
+  .instrumentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .instrumento-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    transition: var(--transition-base);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .instrumento-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-magenta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transition-base);
+  }
+
+  .instrumento-card:hover {
+    border-color: var(--glass-border-hover);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .instrumento-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .instrumento-icon {
+    font-size: 3rem;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .instrumento-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--color-white);
+  }
+
+  .instrumento-card p {
+    color: var(--color-gray-300);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .instrumento-detalles {
+    list-style: none;
+    text-align: left;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .instrumento-detalles li {
+    color: var(--color-gray-300);
+    font-size: 0.85rem;
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .check {
+    color: var(--color-magenta);
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .instrumentos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <rect width="400" height="500" fill="#1a1a1a"/>
+  <rect width="400" height="500" fill="url(#g4)" opacity="0.5"/>
+  <defs>
+    <linearGradient id="g4" x1="200" y1="0" x2="200" y2="500">
+      <stop offset="0%" stop-color="#e91e8c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <!-- Silhouette body -->
+  <ellipse cx="200" cy="460" rx="120" ry="60" fill="#111"/>
+  <!-- Neck -->
+  <rect x="175" y="280" width="50" height="50" rx="10" fill="#2a2a2a"/>
+  <!-- Head -->
+  <circle cx="200" cy="240" r="80" fill="#2a2a2a"/>
+  <!-- Hair spiky -->
+  <path d="M130 250 Q125 175 200 155 Q275 175 270 250" fill="#333"/>
+  <path d="M140 200 L135 155 L160 190Z" fill="#333"/>
+  <path d="M170 185 L175 140 L195 178Z" fill="#333"/>
+  <path d="M210 180 L220 135 L235 175Z" fill="#333"/>
+  <path d="M245 190 L260 150 L265 200Z" fill="#333"/>
+  <!-- Drum kit behind -->
+  <!-- Hi-hat -->
+  <ellipse cx="100" cy="320" rx="30" ry="8" fill="#333" stroke="#e91e8c" stroke-width="1.5"/>
+  <rect x="97" y="320" width="6" height="80" fill="#333"/>
+  <!-- Snare -->
+  <ellipse cx="180" cy="380" rx="40" ry="12" fill="#333" stroke="#e91e8c" stroke-width="1.5"/>
+  <rect x="140" y="380" width="80" height="25" rx="5" fill="#2a2a2a" stroke="#e91e8c" stroke-width="1"/>
+  <ellipse cx="180" cy="405" rx="40" ry="10" fill="#2a2a2a" stroke="#e91e8c" stroke-width="1"/>
+  <!-- Crash cymbal -->
+  <ellipse cx="300" cy="300" rx="35" ry="8" fill="#333" stroke="#e91e8c" stroke-width="1.5"/>
+  <rect x="297" y="300" width="6" height="90" fill="#333"/>
+  <!-- Kick drum -->
+  <circle cx="250" cy="420" r="45" fill="#2a2a2a" stroke="#e91e8c" stroke-width="2"/>
+  <circle cx="250" cy="420" r="20" fill="#1a1a1a" stroke="#e91e8c" stroke-width="1"/>
+  <!-- Drumsticks -->
+  <rect x="150" y="290" width="4" height="80" rx="2" fill="#e91e8c" opacity="0.6" transform="rotate(-30 152 330)"/>
+  <rect x="220" y="290" width="4" height="80" rx="2" fill="#e91e8c" opacity="0.6" transform="rotate(20 222 330)"/>
+</svg>

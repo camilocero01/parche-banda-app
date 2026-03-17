@@ -1,0 +1,197 @@
+<section class="section trayectoria" id="trayectoria">
+  <div class="container">
+    <h2 class="section-title">Nuestra <span class="accent">Trayectoria</span></h2>
+    <p class="section-subtitle">
+      Años de pasión por el rock nos respaldan. Conoce la historia detrás del parche más rockero de Medellín.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year font-display">Los Inicios</span>
+          <h3>El Nacimiento del Parche</h3>
+          <p>
+            Parche Banda nace en las calles de Medellín, donde un grupo de amigos 
+            apasionados por el rock decidió unir sus talentos para crear algo único. 
+            Lo que empezó como ensayos en un garaje se convirtió en una de las bandas 
+            de rock en vivo más solicitadas de la ciudad.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year font-display">Crecimiento</span>
+          <h3>Conquistando los Escenarios</h3>
+          <p>
+            Con más de 100 eventos exitosos, Parche Banda ha demostrado que el rock 
+            en vivo tiene un lugar especial en cada celebración. Fiestas privadas, 
+            eventos corporativos, matrimonios y festivales han sido testigos de 
+            nuestra energía inigualable.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year font-display">Identidad</span>
+          <h3>El Sonido Paisa del Rock</h3>
+          <p>
+            Nos caracterizamos por fusionar los grandes clásicos del rock con la 
+            calidez y la energía paisa. Cada presentación es una fiesta donde la 
+            gente no para de cantar y bailar. Nuestro setlist incluye desde rock 
+            en español hasta los clásicos internacionales que todos aman.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-marker"></div>
+        <div class="timeline-content">
+          <span class="timeline-year font-display">Hoy</span>
+          <h3>Referentes del Rock en Vivo en Medellín</h3>
+          <p>
+            Hoy somos una de las opciones preferidas para quienes buscan música 
+            en vivo de calidad en Medellín y el Valle de Aburrá. Con equipo de sonido 
+            profesional, un repertorio de más de 50 canciones y la experiencia de 
+            cientos de shows, garantizamos que tu evento será inolvidable.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trayectoria {
+    background: var(--color-black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trayectoria::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: var(--color-magenta);
+    filter: blur(200px);
+    opacity: 0.08;
+    border-radius: 50%;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, 
+      transparent,
+      var(--color-magenta) 10%,
+      var(--color-magenta) 90%,
+      transparent
+    );
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -0.625rem;
+    top: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--color-black);
+    border: 2px solid var(--color-magenta);
+    box-shadow: var(--shadow-glow-sm);
+  }
+
+  .timeline-marker::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--color-magenta);
+    border-radius: 50%;
+  }
+
+  .timeline-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: var(--transition-base);
+  }
+
+  .timeline-content:hover {
+    border-color: var(--glass-border-hover);
+    background: var(--glass-bg-hover);
+  }
+
+  .timeline-year {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-magenta);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(255, 0, 128, 0.1);
+    border-radius: var(--radius-full);
+  }
+
+  .timeline-content h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .timeline-content p {
+    color: var(--color-gray-300);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 600px) {
+    .timeline {
+      padding-left: 1.75rem;
+    }
+
+    .timeline-item {
+      padding-left: 1.5rem;
+    }
+
+    .timeline-content {
+      padding: 1.25rem;
+    }
+  }
+</style>
